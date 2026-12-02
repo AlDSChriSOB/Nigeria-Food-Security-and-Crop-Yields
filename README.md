@@ -1,2 +1,6 @@
-# Nigeria-Food-Security-and-Crop-Yields
-Rice market pressure forecasting and rainfall and crop-yield context.
+# Nigeria cereal-price pressure
+`python run.py` validates the aggregate snapshot and regenerates the browser dashboard, rolling comparison, and CSV outputs. Replay primary sources with `python run.py --refresh`. For replay from local provider downloads use `python run.py --refresh /path/to/provider-files` and names `wfp.csv`, `cereal.json`, `nasa.json`. Source URLs and SHA-256 checksums are available in code and snapshot.
+
+[WFP market pricing](https://data.humdata.org/dataset/wfp-food-prices-for-nigeria): actual provider-published aggregates, retail domestic rice in identical 2.7 kg units (converted to per kg), 2022 through October 2026. Monthly year-on-year median uses the same market IDs at both dates, requires ≥3 matches, excludes absent markets and does not claim national representativeness. Rolling baselines use only past observations in consecutive months; gaps and the latest unvalidated forecast are not filled. [NASA POWER](https://power.larc.nasa.gov/) rainfall is May–September at one central Nigerian grid point (9° N, 8° E), not a country average, and [World Bank/FAOSTAT](https://data.worldbank.org/indicator/AG.YLD.CREL.KG?locations=NG) annual national cereal yields are not regional rice yields. Both series are context only.
+
+**Scope:** price pressure and crop/rainfall context are measured; actual food shortages, incidence predictions and weather-to-market links remain unvalidated without aligned geography, clearly dated releases and area-period food security outcomes. [FEWS NET](https://fews.net/west-africa/nigeria) is linked as separate humanitarian context, not used as ground truth.
